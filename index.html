@@ -6,6 +6,11 @@
 <title>Método VT</title>
 <meta name="description" content="Plataforma para nutricionistas: pacientes, plano alimentar, treinos e evolução corporal.">
 <meta name="theme-color" content="#101B2D">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NutriStudio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
@@ -149,5 +154,14 @@
 <div id="toasts" class="toasts" aria-live="polite"></div>
 
 <script src="script.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
+        console.log("Erro ao registrar SW:", err);
+      });
+    });
+  }
+</script>
 </body>
 </html>
