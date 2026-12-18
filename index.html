@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Método VT</title>
+<meta name="description" content="Plataforma para nutricionistas: pacientes, plano alimentar, treinos e evolução corporal.">
+<meta name="theme-color" content="#101B2D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Carregamento inicial -->
+<div id="boot" aria-hidden="true"><span class="spinner"></span></div>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="auth" class="auth" hidden>
+  <div class="auth-visual" aria-hidden="true">
+    <div class="auth-img" data-img="login" data-alt=""></div>
+    <div class="auth-visual-text">
+      <span class="brand-mark"><span data-icon="leaf"></span></span>
+      <h2 data-appname>NutriStudio</h2>
+      <p>Pacientes, plano alimentar, treinos e evolução corporal em um só lugar.</p>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-box">
+      <div class="auth-logo"><span class="brand-mark"><span data-icon="leaf"></span></span><b data-appname>NutriStudio</b></div>
+
+      <!-- Entrar -->
+      <form id="formLogin" class="auth-form" novalidate>
+        <h1>Entrar</h1>
+        <p class="muted">Acesse seu consultório.</p>
+        <div class="auth-error" id="errLogin" role="alert" hidden></div>
+        <label class="field"><span>E-mail</span>
+          <div class="input-ico"><span data-icon="mail"></span><input id="loginEmail" type="email" autocomplete="username" placeholder="voce@email.com" required></div>
+        </label>
+        <label class="field"><span>Senha</span>
+          <div class="input-ico"><span data-icon="lock"></span><input id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+            <button type="button" class="eye" data-eye="loginPass" aria-label="Mostrar senha"><span data-icon="eye"></span></button></div>
+        </label>
+        <div class="row-between">
+          <label class="check"><input id="loginKeep" type="checkbox"><span>Manter conectado</span></label>
+          <button type="button" class="link" data-auth="recover">Esqueci a senha</button>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+        <p class="auth-switch" id="switchToRegister">Primeiro acesso? <button type="button" class="link" data-auth="register">Criar conta</button></p>
+      </form>
+
+      <!-- Criar conta -->
+      <form id="formRegister" class="auth-form" novalidate hidden>
+        <h1>Criar conta</h1>
+        <p class="muted">A conta fica salva apenas neste navegador.</p>
+        <div class="auth-error" id="errRegister" role="alert" hidden></div>
+        <label class="field"><span>Nome do profissional</span><input id="regNome" type="text" autocomplete="name" placeholder="Seu nome" required></label>
+        <label class="field"><span>E-mail</span><input id="regEmail" type="email" autocomplete="username" placeholder="voce@email.com" required></label>
+        <label class="field"><span>Registro profissional (CRN)</span><input id="regCrn" type="text" placeholder="Opcional"></label>
+        <label class="field"><span>Senha (mínimo 8 caracteres)</span>
+          <div class="input-ico"><input id="regPass" type="password" autocomplete="new-password" required>
+            <button type="button" class="eye" data-eye="regPass" aria-label="Mostrar senha"><span data-icon="eye"></span></button></div>
+        </label>
+        <label class="field"><span>Confirmar senha</span><input id="regPass2" type="password" autocomplete="new-password" required></label>
+        <button class="btn btn-primary btn-block" type="submit">Criar conta</button>
+        <p class="auth-switch">Já tem conta? <button type="button" class="link" data-auth="login">Entrar</button></p>
+      </form>
+
+      <!-- Código de recuperação -->
+      <div id="panelCode" class="auth-form" hidden>
+        <h1>Guarde seu código</h1>
+        <p class="muted">Este código permite redefinir a senha caso você a esqueça. Ele aparece uma única vez. Anote em local seguro.</p>
+        <div class="code-box" id="recoveryCode" aria-live="polite"></div>
+        <button class="btn btn-primary btn-block" id="btnCodeOk" type="button">Anotei, continuar</button>
+      </div>
+
+      <!-- Recuperar senha -->
+      <form id="formRecover" class="auth-form" novalidate hidden>
+        <h1>Recuperar senha</h1>
+        <p class="muted">Informe o e-mail da conta e o código de recuperação recebido ao criar a conta. Não enviamos e-mails, pois o app funciona sem servidor.</p>
+        <div class="auth-error" id="errRecover" role="alert" hidden></div>
+        <label class="field"><span>E-mail</span><input id="recEmail" type="email" autocomplete="username" required></label>
+        <label class="field"><span>Código de recuperação</span><input id="recCode" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX" required></label>
+        <label class="field"><span>Nova senha (mínimo 8 caracteres)</span><input id="recPass" type="password" autocomplete="new-password" required></label>
+        <button class="btn btn-primary btn-block" type="submit">Redefinir senha</button>
+        <p class="auth-switch"><button type="button" class="link" data-auth="login">Voltar para entrar</button></p>
+      </form>
+
+      <p class="auth-note"><span data-icon="shield-check"></span> Os dados ficam armazenados somente neste dispositivo. Este acesso protege a tela, mas não criptografa os dados.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APLICATIVO ===================== -->
+<div id="app" class="app" hidden>
+
+  <!-- Barra lateral (desktop) -->
+  <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+    <div class="side-brand"><span class="brand-mark"><span data-icon="leaf"></span></span><div><b data-appname>NutriStudio</b><small>Consultório digital</small></div></div>
+    <nav class="side-nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <div class="side-user" id="sideUser"></div>
+      <button class="side-logout" data-act="logout"><span data-icon="log-out"></span>Sair</button>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <!-- Cabeçalho -->
+    <header class="topbar" id="topbar">
+      <div class="top-logo"><span class="brand-mark"><span data-icon="leaf"></span></span><b data-appname>NutriStudio</b></div>
+
+      <div class="search" id="searchWrap" role="search">
+        <span data-icon="search"></span>
+        <input id="searchInput" type="search" placeholder="Buscar paciente ou alimento" aria-label="Buscar paciente ou alimento" autocomplete="off">
+        <div class="pop pop-search" id="searchResults" hidden></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn only-mobile" id="btnSearchM" aria-label="Buscar"><span data-icon="search"></span></button>
+
+        <div class="pop-wrap">
+          <button class="icon-btn" id="btnNotif" aria-label="Notificações" aria-haspopup="true" aria-expanded="false"><span data-icon="bell"></span><i class="badge-dot" id="notifBadge" hidden></i></button>
+          <div class="pop pop-notif" id="notifPanel" hidden></div>
+        </div>
+
+        <div class="pop-wrap">
+          <button class="user-btn" id="btnUser" aria-haspopup="true" aria-expanded="false"><span class="avatar" id="userAvatar"></span><span class="user-name" id="userName"></span><span data-icon="chevron-down" class="chev"></span></button>
+          <div class="pop pop-user" id="userMenu" hidden></div>
+        </div>
+
+        <div class="pop-wrap">
+          <button class="patient-btn" id="btnPatient" aria-haspopup="true" aria-expanded="false" aria-label="Selecionar paciente"></button>
+          <div class="pop pop-patient" id="patientPanel" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+
+  <!-- Navegação móvel -->
+  <nav class="tabbar" id="tabBar" aria-label="Menu principal"></nav>
+</div>
+
+<!-- Janelas, avisos -->
+<div id="overlay" class="overlay" hidden></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
